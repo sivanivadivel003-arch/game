@@ -2,7 +2,7 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { GeminiReview } from "../types";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
 
 export async function getGourmetReview(score: number, length: number): Promise<GeminiReview> {
   try {
@@ -28,7 +28,12 @@ export async function getGourmetReview(score: number, length: number): Promise<G
       }
     });
 
-    return JSON.parse(response.text.trim()) as GeminiReview;
+    const text = response.text;
+    if (!text) {
+      throw new Error("Gemini returned an empty response");
+    }
+
+    return JSON.parse(text.trim()) as GeminiReview;
   } catch (error) {
     console.error("Gemini Review Error:", error);
     return {

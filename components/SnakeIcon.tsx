@@ -1,6 +1,4 @@
 
-import React from 'react';
-
 export const SnakeIcon = ({ className }: { className?: string }) => (
   <svg 
     viewBox="0 0 24 24" 
